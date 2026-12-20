@@ -1,0 +1,146 @@
+---
+const jobs = [
+  {
+    role: "IT Support Engineer",
+    org: "IT Department, Technical Telecommunications Agency (A2T)",
+    place: "Tunis",
+    period: "Apr 2023 to present",
+    current: true,
+    points: [
+      "Provide L1/L2 support to about 30 users across headquarters and one remote site, covering hardware, software, Windows, peripherals and network connectivity.",
+      "Manage incidents, service requests and IT assets in GLPI, with ticket prioritization and SLA compliance.",
+      "Deploy and maintain workstations, and administer Ubuntu servers and web services (Nginx, Apache).",
+      "Monitor availability and performance with Zabbix and Grafana.",
+      "Automate backups, log rotation and other routine operations with Bash and Python.",
+      "Build and maintain internal applications and automation tools with Node.js and Flask.",
+    ],
+    tags: ["GLPI", "Zabbix", "Grafana", "Ubuntu", "Nginx", "Apache", "Python", "Bash", "Flask", "Node.js"],
+  },
+  {
+    role: "ERP Developer",
+    org: "BDSI",
+    place: "Béja",
+    period: "2020 to 2022",
+    points: [
+      "Developed and maintained an ERP application supporting internal business and administrative processes.",
+      "Built with Node.js, Angular, MongoDB and REST APIs; fixed bugs and improved reliability.",
+      "Managed source code with Git and GitHub.",
+    ],
+    tags: ["Node.js", "Angular", "MongoDB", "REST APIs", "Git"],
+  },
+  {
+    role: "Teacher, Computer Science and Mathematics",
+    org: "Almajd Private High School",
+    place: "Tunisia",
+    period: "2017 to 2019",
+    points: ["Taught Computer Science and Mathematics to secondary school students."],
+    tags: [],
+  },
+  {
+    role: "Virtualization Technician (VDI)",
+    org: "NEXT STEP",
+    place: "Tunis",
+    period: "2016",
+    points: [
+      "Implemented, configured and supported Citrix VDI/VDA infrastructure.",
+      "Managed virtual machines with VMware ESXi and vCenter, and user access with Active Directory and LDAP.",
+      "Diagnosed and resolved incidents across Windows, Citrix and virtualization environments.",
+    ],
+    tags: ["Citrix VDI/VDA", "VMware ESXi", "vCenter", "Active Directory", "LDAP"],
+  },
+];
+
+const education = [
+  { title: "Engineering Degree in Computer Science", school: "ESPRIT" },
+  { title: "Bachelor's Degree in Computer Science", school: "ISET Radès" },
+];
+
+const languages = [
+  { name: "French", level: "B2" },
+  { name: "English", level: "B2" },
+  { name: "German", level: "A2, in progress" },
+];
+---
+
+<section id="experience" class="border-t border-[var(--line)] py-16 md:py-20">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Experience</h2>
+    <p class="mt-3 max-w-xl text-[var(--white-icon)]">
+      From virtualization and teaching to ERP development and, today, IT
+      support and systems administration.
+    </p>
+
+    <ol class="mt-12 border-l border-[var(--line)]">
+      {
+        jobs.map((job) => (
+          <li class="relative pb-12 pl-8 last:pb-0 md:pl-10">
+            <span
+              class:list={[
+                "absolute -left-[5px] top-2 size-[9px] rounded-full",
+                job.current ? "bg-[var(--sec)] ring-4 ring-[#a476ff33]" : "bg-[#555]",
+              ]}
+              aria-hidden="true"
+            />
+            <div class="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
+              <h3 class="text-xl font-semibold">{job.role}</h3>
+              <p class="mono text-sm text-[var(--white-icon)]">{job.period}</p>
+            </div>
+            <p class="mt-1 text-[var(--sec)]">
+              {job.org}, {job.place}
+            </p>
+            <ul class="mt-4 max-w-3xl space-y-2 text-[var(--white-icon)] leading-relaxed">
+              {
+                job.points.map((p) => (
+                  <li class="flex gap-3">
+                    <span class="mt-2.5 size-1 shrink-0 rounded-full bg-[var(--white-icon)]" aria-hidden="true" />
+                    <span>{p}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            {
+              job.tags.length > 0 && (
+                <ul class="mt-5 flex flex-wrap gap-2">
+                  {job.tags.map((t) => (
+                    <li class="mono rounded-md border border-[var(--line)] px-2.5 py-1 text-xs text-[var(--white-icon)]">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              )
+            }
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-16 grid gap-10 border-t border-[var(--line)] pt-12 md:grid-cols-2">
+      <div>
+        <h3 class="text-xl font-semibold">Education</h3>
+        <ul class="mt-5 space-y-4">
+          {
+            education.map((e) => (
+              <li>
+                <p class="font-medium">{e.title}</p>
+                <p class="text-[var(--white-icon)]">{e.school}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold">Languages</h3>
+        <ul class="mt-5 space-y-4">
+          {
+            languages.map((l) => (
+              <li class="flex items-baseline justify-between gap-4 border-b border-[var(--line)] pb-3 max-w-xs">
+                <span class="font-medium">{l.name}</span>
+                <span class="mono text-sm text-[var(--white-icon)]">{l.level}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

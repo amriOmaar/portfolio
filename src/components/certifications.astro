@@ -1,45 +1,74 @@
 ---
+// Add a `credential` URL (Credly, Pearson VUE, LPI verification...) to show a "Verify" link.
 const certifications = [
   {
-    title: "Linux Server - LPIC",
+    title: "AZ-800: Administering Windows Server Hybrid Core Infrastructure",
+    issuer: "Microsoft",
+    year: "2026",
+    credential: "",
+  },
+  {
+    title: "ITIL® 5 Foundation",
+    issuer: "PeopleCert",
+    year: "2026",
+    credential: "",
+  },
+  {
+    title: "LPIC-2",
     issuer: "Linux Professional Institute",
-    link: "https://www.lpi.org/",
+    year: "2026",
+    credential: "",
   },
   {
-    title: "English Language Certification - A2",
+    title: "CEH v13, Certified Ethical Hacker",
+    issuer: "EC-Council",
+    year: "2025",
+    credential: "",
+  },
+  {
+    title: "LPIC-1",
+    issuer: "Linux Professional Institute",
+    year: "2024",
+    credential: "",
+  },
+  {
+    title: "English B2",
     issuer: "Amideast",
-    link: "https://www.amideast.org/tunisia/learn-english",
-  },
-  {
-    title: "Docker for Developers",
-    issuer: "Udemy",
-    link: "#",
-  },
-  {
-    title: "Next.js",
-    issuer: "freeCodeCamp.org",
-    link: "#",
+    year: "2024",
+    credential: "",
   },
 ];
 ---
 
-<section id="certifications" class="text-[var(--white)] py-16 border-t border-[#ffffff10]">
-  <div class="max-w-5xl mx-auto px-4">
-    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Achievements</h2>
-    <h3 class="text-4xl md:text-5xl font-medium mb-8">Certifications</h3>
+<section id="certifications" class="border-t border-[var(--line)] py-16 md:py-20">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">Certifications</h2>
+    <p class="mt-3 max-w-xl text-[var(--white-icon)]">
+      Windows Server, Linux, ITSM and security credentials earned between 2024 and 2026.
+    </p>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <ul class="mt-10 grid gap-x-12 md:grid-cols-2">
       {
-        certifications.map(cert => (
-          <div class="bg-[#1414149c] border border-[var(--white-icon-tr)] p-6 rounded-xl shadow hover:shadow-lg transition duration-300">
-            <h4 class="text-xl font-semibold mb-2">{cert.title}</h4>
-            <p class="text-sm text-[var(--white-icon)] mb-2">Issued by: {cert.issuer}</p>
-            <a href={cert.link} target="_blank" class="text-[var(--sec)] hover:underline text-sm">
-              View Certification
-            </a>
-          </div>
+        certifications.map((c) => (
+          <li class="flex items-start justify-between gap-6 border-t border-[var(--line)] py-5">
+            <div>
+              <p class="font-medium leading-snug">{c.title}</p>
+              <p class="mt-1 text-sm text-[var(--white-icon)]">{c.issuer}</p>
+              {c.credential && (
+                <a
+                  href={c.credential}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-2 inline-block text-sm text-[var(--sec)] hover:underline"
+                >
+                  Verify credential
+                </a>
+              )}
+            </div>
+            <span class="mono shrink-0 text-sm text-[var(--white-icon)]">{c.year}</span>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>

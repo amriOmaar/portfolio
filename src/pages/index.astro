@@ -2,15 +2,23 @@
 import Layout from "@/layouts/Layout.astro";
 import Nav from "@/components/nav.astro";
 import Home from "@/components/home.astro";
+import Experience from "@/components/experience.astro";
+import Skills from "@/components/skills.astro";
+import Certifications from "@/components/certifications.astro";
 import Projects from "@/components/projects.astro";
 import Contact from "@/components/contact.astro";
 import Footer from "@/components/footer.astro";
 ---
 
-<Layout title="Omar Amri">
+<Layout title="Omar Amri | IT Support Engineer">
   <Nav />
-  <Home />
-  <Projects />
-  <Contact />
+  <main>
+    <Home />
+    <Experience />
+    <Skills />
+    <Certifications />
+    <Projects />
+    <Contact />
+  </main>
   <Footer />
 </Layout>
